@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <title>Lucky Kick | Vòng xoay đội bóng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Lucky Kick trang chủ">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>LUCKY<span class="brand-accent">KICK</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> Sân chơi ngẫu hứng</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Bốc thăm trận đấu trong tích tắc</p>
+          <h1>Đội nào sẽ<br><em>lên tiếng?</em></h1>
+          <p class="hero-text">Thêm các đội bóng, nhấn quay và để vận may chọn ra cái tên chiến thắng.</p>
+          <div class="hero-stats" aria-label="Thông tin vòng xoay">
+            <div><strong id="team-count-stat">8</strong><span>đội tham gia</span></div>
+            <div><strong id="spin-count-stat">0</strong><span>lượt đã quay</span></div>
+          </div>
+        </div>
+        <div class="pitch-lines" aria-hidden="true"></div>
+      </section>
+
+      <section class="workspace" aria-label="Vòng xoay chọn đội bóng">
+        <div class="wheel-stage">
+          <div class="stage-label"><span>VÒNG XOAY MAY MẮN</span></div>
+          <div class="wheel-wrap">
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="wheel-halo"></div>
+            <canvas id="wheel" width="620" height="620" aria-label="Vòng xoay chọn đội bóng"></canvas>
+            <div class="wheel-center"><span>QUAY</span><small>LUCKY KICK</small></div>
+          </div>
+          <button class="spin-button" id="spin-button" type="button"><span class="button-icon">↻</span> QUAY NGAY</button>
+          <p class="spin-hint">Nhấn nút hoặc phím <kbd>Space</kbd> để bắt đầu</p>
+        </div>
+
+        <aside class="control-panel">
+          <div class="panel-heading">
+            <div><h2>Danh sách đội</h2></div>
+            <div class="panel-actions"><button class="text-button shuffle-control" id="shuffle-button" type="button"><span aria-hidden="true">⤨</span>Xốc đội</button><button class="text-button reset-control" id="reset-button" type="button"><span aria-hidden="true">↺</span>Đặt lại</button></div>
+          </div>
+          <p class="panel-description">Tối thiểu 2 đội để vòng xoay hoạt động.</p>
+          <form class="add-team" id="team-form">
+            <label for="team-input">Tên đội mới</label>
+            <div class="input-row">
+              <input id="team-input" type="text" maxlength="24" placeholder="Ví dụ: Hà Nội FC" autocomplete="off">
+              <button type="submit" aria-label="Thêm đội bóng">+</button>
+            </div>
+          </form>
+          <div class="team-list" id="team-list"></div>
+          <div class="panel-footer"><span class="mini-shield">◆</span> Mỗi đội có cơ hội ngang nhau</div>
+        </aside>
+      </section>
+
+      <section class="result-bar" id="result-bar" aria-live="polite">
+        <div class="result-icon">★</div>
+        <div><span>KẾT QUẢ VÒNG XOAY</span><strong id="result-text">Sẵn sàng chọn đội đầu tiên?</strong></div>
+        <div class="result-badge" id="result-badge">—</div>
+      </section>
+    </main>
+    <footer><span>LUCKY KICK</span><span>Chơi vui, công bằng, hết mình.</span></footer>
+  </div>
+  <div class="modal-backdrop" id="winner-modal" hidden>
+    <section class="winner-modal" role="dialog" aria-modal="true" aria-labelledby="winner-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Đóng popup">×</button>
+      <div class="modal-star">★</div>
+      <p class="modal-kicker">ĐỘI ĐƯỢC CHỌN</p>
+      <div class="winner-logo-frame"><img id="winner-logo" alt="" hidden></div>
+      <h2 id="winner-title">Arsenal</h2>
+      <p class="modal-question">Bạn muốn làm gì với đội bóng này?</p>
+      <div class="modal-actions">
+        <button class="keep-button" id="keep-team" type="button">Giữ lại đội</button>
+        <button class="remove-button" id="remove-team" type="button">Xóa khỏi danh sách</button>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
